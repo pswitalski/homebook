@@ -17,7 +17,8 @@
 
         <div class="form-container">
             <div class="form">
-                <form>
+                <form method="POST">
+                    {% csrf_token %}
                     {{ form }}
                     <input type="submit" value="Register" class="button-primary">
                 </form>
