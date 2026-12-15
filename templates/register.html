@@ -1,5 +1,32 @@
 {% extends "layout.html" %}
+{% load static %}
+
+{% block extra_head_content %}
+    <link rel="stylesheet" href="{% static "styles/login-register.css" %}">
+{% endblock %}
 
 {% block body %}
-    <h2>Register</h2>
+    <main>
+        <div class="header-container">
+            <div class="icon-container">
+                {% include "icons/cash-coin.svg" %}
+            </div>
+            <h1>Create your account</h1>
+            <p>Set up your profile before creating or joining a household.</p>
+        </div>
+
+        <div class="form-container">
+            <div class="form">
+                <form>
+                    {{ form }}
+                    <input type="submit" value="Register" class="button-primary">
+                </form>
+            </div>
+
+            <p>
+                Already have an account?
+                <a href="{% url 'login' %}">Log in.</a>
+            </p>
+        </div>
+    </main>
 {% endblock %}
