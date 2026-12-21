@@ -1,20 +1,3 @@
-main {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-    max-width: 420px;
-    min-height: 100dvh;
-    margin: 0 auto;
-    padding: var(--space-md);
-    align-content: center;
-
-    @media (min-width: 1024px) {
-        grid-template-columns: 1fr 1fr;
-        max-width: 960px;
-        align-items: center;
-    }
-}
-
 .icon-container {
     background-color: var(--color-primary);
     color: var(--color-text-inverse);
@@ -46,12 +29,12 @@ main {
     display: grid;
 }
 
-.form-container p {
+.right-container p {
     text-align: center;
     margin-top: var(--space-md);
 }
 
-.form-container input {
+.right-container input {
     height: 42px;
     padding: var(--space-sm);
     margin-top: var(--space-xs);
@@ -59,12 +42,12 @@ main {
     border-radius: var(--radius-lg);
 }
 
-.form-container input:focus-visible {
+.right-container input:focus-visible {
     border: 1px solid var(--color-primary-hover);
     outline: none;
 }
 
-.form-container h3 {
+.right-container h3 {
     margin-bottom: var(--space-xs);
     font-family: var(--font-headline);
 }
@@ -80,10 +63,10 @@ main {
     background-color: var(--color-primary-hover);
 }
 
-.form-container a {
+.right-container a {
     color: var(--color-primary);
 }
 
-.form-container a:hover {
+.right-container a:hover {
     color: var(--color-primary-hover);
 }

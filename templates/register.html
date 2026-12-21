@@ -1,33 +1,30 @@
-{% extends "layout.html" %}
+{% extends "onboarding_grid.html" %}
 {% load static %}
 
 {% block extra_head_content %}
+    {{ block.super }}
     <link rel="stylesheet" href="{% static "styles/login-register.css" %}">
 {% endblock %}
 
-{% block body %}
-    <main>
-        <div class="header-container">
-            <div class="icon-container">
-                {% include "icons/cash-coin.svg" %}
-            </div>
-            <h1>Create your account</h1>
-            <p>Set up your profile before creating or joining a household.</p>
-        </div>
+{% block left-container %}
+    <div class="icon-container">
+        {% include "icons/cash-coin.svg" %}
+    </div>
+    <h1>Create your account</h1>
+    <p>Set up your profile before creating or joining a household.</p>
+{% endblock %}
 
-        <div class="form-container">
-            <div class="form">
-                <form method="POST">
-                    {% csrf_token %}
-                    {{ form }}
-                    <input type="submit" value="Register" class="button-primary">
-                </form>
-            </div>
+{% block right-container %}
+    <div class="form">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form }}
+            <input type="submit" value="Register" class="button-primary">
+        </form>
+    </div>
 
-            <p>
-                Already have an account?
-                <a href="{% url 'login' %}">Log in.</a>
-            </p>
-        </div>
-    </main>
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Log in.</a>
+    </p>
 {% endblock %}

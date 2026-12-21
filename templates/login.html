@@ -1,35 +1,32 @@
-{% extends "layout.html" %}
+{% extends "onboarding_grid.html" %}
 {% load static %}
 
 {% block extra_head_content %}
+    {{ block.super }}
     <link rel="stylesheet" href="{% static "styles/login-register.css" %}">
 {% endblock %}
 
-{% block body %}
-    <main>
-        <div class="header-container">
-            <div class="icon-container">
-                {% include "icons/cash-coin.svg" %}
-            </div>
-            <h1>Homebook</h1>
-            <p>Shared shopping lists and expense splitting for your home.</p>
+{% block left-container %}
+        <div class="icon-container">
+            {% include "icons/cash-coin.svg" %}
+        </div>
+        <h1>Homebook</h1>
+        <p>Shared shopping lists and expense splitting for your home.</p>
+{% endblock %}
+
+{% block right-container %}
+        <div class="form">
+            <h3>Welcome back!</h3>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form }}
+                <input type="submit" value="Log in" class="button-primary">
+            </form>
         </div>
 
-        <div class="form-container">
-            <div class="form">
-                <h3>Welcome back!</h3>
-
-                <form method="POST">
-                    {% csrf_token %}
-                    {{ form }}
-                    <input type="submit" value="Log in" class="button-primary">
-                </form>
-            </div>
-
-            <p>
-                Don't have an account yet?
-                <a href="{% url 'register' %}">Register here.</a>
-            </p>
-        </div>
-    </main>
+        <p>
+            Don't have an account yet?
+            <a href="{% url 'register' %}">Register here.</a>
+        </p>
 {% endblock %}
