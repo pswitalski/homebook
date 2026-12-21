@@ -1,2 +1,5 @@
 __pycache__
 *.sqlite3
+
+# TODO: Remove before CS50W submission and commit final frontend build
+static/homebook/
