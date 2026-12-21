@@ -1,7 +1,22 @@
+import { Route, Routes, Navigate } from "react-router";
+import HouseholdPage from "./pages/HouseholdPage";
+import ShoppingListPage from "./pages/ShoppingListPage";
+import ExpensesPage from "./pages/ExpensesPage";
+import SettleUpPage from "./pages/SettleUpPage";
+
 function App() {
   return (
     <>
-      <h1>React app</h1>
+    	<Routes>
+			<Route path="app">
+				<Route index element={<Navigate to="list" replace />} />
+				<Route path="list" element={<ShoppingListPage />} />
+				<Route path="household" element={<HouseholdPage />} />
+				<Route path="expenses" element={<ExpensesPage />} />
+				<Route path="settle" element={<SettleUpPage />} />
+				<Route path="*" element={<Navigate to="/app/list" replace />} />
+			</Route>
+		</Routes>
     </>
   )
 }
