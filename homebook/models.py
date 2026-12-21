@@ -69,3 +69,21 @@ class Period(models.Model):
         status = "Closed" if self.is_closed else "Open"
         return f"{self.household.name} - {self.started_at:%Y-%m-%d} ({status})"
 
+
+class Category(models.TextChoices):
+    SHOPPING = "shopping", "Shopping"
+    BILLS = "bills", "Bills"
+    TRIPS = "trips", "Trips"
+    OTHER = "other", "Other"
+
+
+class Expense(models.Model):
+    title = models.CharField(max_length=150)
+    amount_cents = models.PositiveIntegerField()
+    period = models.ForeignKey(Period, on_delete=models.CASCADE, related_name="expenses")
+    paid_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name="paid_expenses")
+    category = models.CharField(choices=Category.choices, default=Category.SHOPPING, max_length=8)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"{self.title} - {self.amount_cents / 100:.2f} ({self.paid_by.first_name})"
