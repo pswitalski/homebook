@@ -24,8 +24,10 @@
                 </div>
             </div>
 
-            <form>
-                <input type="submit" value="Create household" class="button-primary">
+            <form class="form" method="POST">
+                {% csrf_token %}
+                {{ create_household_form }}
+                <input type="submit" name="create-household-submit" value="Create household" class="button-primary">
             </form>
         </div>
 {% endblock %}
@@ -43,8 +45,10 @@
                 </div>
             </div>
 
-            <form>
-                <input type="submit" value="Join household" class="button-secondary">
+            <form class="form" method="POST">
+                {% csrf_token %}
+                {{ join_household_form }}
+                <input type="submit" name="join-household-submit" value="Join household" class="button-secondary">
             </form>
         </div>
 {% endblock %}

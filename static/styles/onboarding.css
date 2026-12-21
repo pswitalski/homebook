@@ -30,4 +30,14 @@ input {
     text-decoration: underline;
     cursor: pointer;
     font-weight: bold;
+    width: auto;
+}
+
+form.form {
+    display: grid;
+    gap: var(--space-md)
+}
+
+.form div {
+    display: grid;
 }
