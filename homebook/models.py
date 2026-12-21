@@ -57,3 +57,15 @@ class Membership(models.Model):
 
     def __str__(self):
         return f"{self.user.email} {self.household.name}"
+
+
+class Period(models.Model):
+    household = models.ForeignKey(Household, on_delete=models.CASCADE, related_name="periods")
+    started_at = models.DateTimeField(auto_now_add=True)
+    closed_at = models.DateTimeField(blank=True, null=True)
+    is_closed = models.BooleanField(default=False)
+
+    def __str__(self) -> str:
+        status = "Closed" if self.is_closed else "Open"
+        return f"{self.household.name} - {self.started_at:%Y-%m-%d} ({status})"
+
