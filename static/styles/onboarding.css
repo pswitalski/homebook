@@ -23,3 +23,11 @@ input {
     width: 100%;
     margin-top: var(--space-xs);
 }
+
+.anchor {
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: bold;
+}

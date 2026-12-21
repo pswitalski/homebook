@@ -50,5 +50,8 @@
 {% endblock %}
 
 {% block bottom-container %}
-        <a href="#">Log out</a>
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <input class="anchor" type="submit" value="Log out">
+        </form>
 {% endblock %}
