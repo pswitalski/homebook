@@ -15,7 +15,7 @@ def index(request: HttpRequest) -> HttpResponse:
    if not hasattr(request.user, 'membership'):
       return redirect('onboarding')
 
-   return HttpResponse('APP')
+   return redirect('/app/list/')
 
 
 def login_view(request: HttpRequest) -> HttpResponse:
@@ -94,3 +94,7 @@ def onboarding_view(request: HttpRequest) -> HttpResponse:
       "create_household_form": create_household_form,
       "join_household_form": join_household_form,
    })
+
+
+def spa_view(request: HttpRequest) -> HttpResponse:
+   return render(request, 'app.html')
