@@ -4,7 +4,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 
 from .forms import LoginForm, RegisterForm, CreateHouseholdForm, JoinHouseholdForm
-from .models import Household, Membership, Period
+from .models import Household, Membership, Period, Category
 
 
 def index(request: HttpRequest) -> HttpResponse:
@@ -96,5 +96,53 @@ def onboarding_view(request: HttpRequest) -> HttpResponse:
    })
 
 
+@login_required
 def spa_view(request: HttpRequest) -> HttpResponse:
-   return render(request, 'app.html')
+   membership = Membership.objects.select_related("household").filter(user_id=request.user.pk).first()
+
+   if membership is None:
+      return redirect('onboarding')
+
+   user = membership.user
+   household = membership.household
+   memberships = Membership.objects.select_related("user").filter(household=household)
+
+   members = [
+         {
+            "id": m.user.pk,
+            "first_name": m.user.first_name,
+            "email": m.user.email,
+            "role": m.role,
+         }
+         for m in memberships
+      ]
+
+   categories = [
+      {
+         "value": value,
+         "label": label
+      }
+      for value, label in Category.choices
+   ]
+
+
+   initial_data = {
+      "user": {
+         "email": user.email,
+         "first_name": user.first_name,
+         "id": user.pk,
+         "role": membership.role
+      },
+      "household": {
+         "id": household.pk,
+         "name": household.name,
+         "currency": household.currency,
+         "invite_code": household.invite_code
+      },
+      "members": members,
+      "categories": categories
+   }
+
+   return render(request, 'app.html', {
+      "initial_data": initial_data
+   })
