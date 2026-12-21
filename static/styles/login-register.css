@@ -1,25 +1,3 @@
-.icon-container {
-    background-color: var(--color-primary);
-    color: var(--color-text-inverse);
-    height: 42px;
-    width: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius-md);
-}
-
-.icon-container svg {
-    width: 24px;
-    height: 24px;
-}
-
-.form {
-    background-color: var(--color-bg-surface);
-    padding: var(--space-lg);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-}
-
 .form form {
     display: grid;
     gap: var(--space-md)
@@ -35,16 +13,7 @@
 }
 
 .right-container input {
-    height: 42px;
-    padding: var(--space-sm);
     margin-top: var(--space-xs);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-}
-
-.right-container input:focus-visible {
-    border: 1px solid var(--color-primary-hover);
-    outline: none;
 }
 
 .right-container h3 {
@@ -52,21 +21,7 @@
     font-family: var(--font-headline);
 }
 
-.button-primary {
+.icon-container {
     background-color: var(--color-primary);
     color: var(--color-text-inverse);
-    font-weight: bold;
-}
-
-.button-primary:hover,
-.button-primary:focus-visible {
-    background-color: var(--color-primary-hover);
-}
-
-.right-container a {
-    color: var(--color-primary);
-}
-
-.right-container a:hover {
-    color: var(--color-primary-hover);
 }

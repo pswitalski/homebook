@@ -4,7 +4,8 @@ main {
     grid-template-areas:
         "top-container"
         "left-container"
-        "right-container";
+        "right-container"
+        "bottom-container";
     gap: var(--space-lg);
     max-width: 420px;
     min-height: 100dvh;
@@ -16,7 +17,8 @@ main {
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
             "top-container top-container"
-            "left-container right-container";
+            "left-container right-container"
+            "bottom-container bottom-container";
         max-width: 960px;
         align-items: center;
     }
@@ -32,4 +34,8 @@ main {
 
 .right-container {
     grid-area: right-container;
+}
+
+.bottom-container {
+    grid-area: bottom-container;
 }

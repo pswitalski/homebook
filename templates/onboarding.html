@@ -1,0 +1,54 @@
+{% extends "onboarding_grid.html" %}
+{% load static %}
+
+{% block extra_head_content %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static "styles/onboarding.css" %}">
+{% endblock %}
+
+{% block top-container %}
+    <h1>Set up your household</h1>
+    <p>Start a fresh shared ledger or join an existing home with an invite code.</p>
+{% endblock %}
+
+{% block left-container %}
+        <div class="card">
+            <div class="icon-with-text">
+                <div class="icon-container icon-container-primary">
+                    {% include "icons/house-add.svg" %}
+                </div>
+
+                <div>
+                    <h2>Create household</h2>
+                    <p>You'll get an invite code to share with roommates.</p>
+                </div>
+            </div>
+
+            <form>
+                <input type="submit" value="Create household" class="button-primary">
+            </form>
+        </div>
+{% endblock %}
+
+{% block right-container %}
+        <div class="card">
+            <div class="icon-with-text">
+                <div class="icon-container icon-container-secondary">
+                    {% include "icons/person-add.svg" %}
+                </div>
+
+                <div>
+                    <h2>Join with invite code</h2>
+                    <p>Ask a household member for their 8-character code.</p>
+                </div>
+            </div>
+
+            <form>
+                <input type="submit" value="Join household" class="button-secondary">
+            </form>
+        </div>
+{% endblock %}
+
+{% block bottom-container %}
+        <a href="#">Log out</a>
+{% endblock %}

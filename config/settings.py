@@ -131,3 +131,5 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = "homebook.User"
+
+LOGIN_URL = "login"
