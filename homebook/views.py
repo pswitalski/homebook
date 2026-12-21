@@ -4,7 +4,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 
 from .forms import LoginForm, RegisterForm, CreateHouseholdForm, JoinHouseholdForm
-from .models import Household, Membership
+from .models import Household, Membership, Period
 
 
 def index(request: HttpRequest) -> HttpResponse:
@@ -74,6 +74,7 @@ def onboarding_view(request: HttpRequest) -> HttpResponse:
 
          if create_household_form.is_valid():
             new_household = create_household_form.save()
+            Period.objects.create(household=new_household)
             Membership.objects.create(user = request.user, household = new_household, role = Membership.Role.OWNER)
 
             return redirect('index')

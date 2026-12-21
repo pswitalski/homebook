@@ -87,3 +87,17 @@ class Expense(models.Model):
 
     def __str__(self) -> str:
         return f"{self.title} - {self.amount_cents / 100:.2f} ({self.paid_by.first_name})"
+
+
+class ShoppingItem(models.Model):
+    name = models.CharField(max_length=150)
+    category = models.CharField(choices=Category.choices, default=Category.SHOPPING, max_length=8)
+    quantity = models.CharField(max_length=50, blank=True)
+    household = models.ForeignKey(Household, on_delete=models.CASCADE, related_name="shopping_items")
+    is_bought = models.BooleanField(default=False)
+    added_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name="added_items")
+    bought_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="bought_items")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"{self.name} - ({'Bought' if self.is_bought else 'To buy'})"
