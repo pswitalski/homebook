@@ -96,3 +96,19 @@ select option {
     width: 24px;
     height: 24px;
 }
+
+.icon-container-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+}
+
+.icon-container-secondary {
+    background-color: var(--color-sand);
+    color: var(--color-text-main);
+}
+
+.icon-with-text {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md)
+}

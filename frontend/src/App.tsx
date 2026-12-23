@@ -3,12 +3,13 @@ import HouseholdPage from "./pages/HouseholdPage";
 import ShoppingListPage from "./pages/ShoppingListPage";
 import ExpensesPage from "./pages/ExpensesPage";
 import SettleUpPage from "./pages/SettleUpPage";
+import Layout from "./components/Layout/Layout";
 
 function App() {
   return (
     <>
     	<Routes>
-			<Route path="app">
+			<Route path="app" element={<Layout />}>
 				<Route index element={<Navigate to="list" replace />} />
 				<Route path="list" element={<ShoppingListPage />} />
 				<Route path="household" element={<HouseholdPage />} />
