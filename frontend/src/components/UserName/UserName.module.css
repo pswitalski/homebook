@@ -1,7 +1,17 @@
 .container {
-    margin-left: auto;
+    grid-area: user;
+    padding-right: var(--space-sm);
     display: flex;
     align-items: center;
+    border-bottom: 1px solid var(--color-border);
+
+    @media (min-width: 1024px) {
+        background-color: var(--color-bg-surface);
+        border-bottom: none;
+        border-top: 1px solid var(--color-border);
+        padding: var(--space-md);
+        justify-content: space-around;
+    }
 }
 
 .nameContainer {
@@ -10,6 +20,11 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
     height: 34px;
+
+    @media (min-width: 1024px) {
+        border: none;
+        height: fit-content;
+    }
 }
 
 .username {

@@ -15,7 +15,7 @@ function UserName() {
 
             <form method='POST' action="/logout/">
                 <input type='hidden' name="csrfmiddlewaretoken" value={cookie}/>
-                <button type="submit" className={styles.logout}>
+                <button type="submit" className={styles.logout} title='Log out'>
                     <LogoutSvg />
                 </button>
             </form>

@@ -1,0 +1,28 @@
+#root {
+    height: 100dvh;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "brand user"
+        "main main"
+        "nav nav";
+
+    @media (min-width: 768px) {
+        grid-template-rows: auto 1fr;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas:
+            "brand nav user"
+            "main main main";
+    }
+
+    @media (min-width: 1024px) {
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 240px 1fr;
+        grid-template-areas:
+            "brand main"
+            "nav main"
+            "user main";
+    }
+}
