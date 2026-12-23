@@ -1,0 +1,39 @@
+.container {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+.nameContainer {
+    background-color: var(--color-bg-surface);
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    height: 34px;
+}
+
+.username {
+    display: block;
+    font-weight: bold;
+}
+
+.role {
+    display: none;
+
+    @media (min-width: 1024px) {
+        display: block
+    }
+}
+
+.logout {
+    margin-left: var(--space-xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-surface);
+    height: 34px;
+    width: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}

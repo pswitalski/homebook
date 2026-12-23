@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import styles from './Header.module.css';
 import LogoSvg from '../../../../static/icons/cash-coin.svg?react';
 import initialData from '../../api/initialData';
+import UserName from '../UserName/UserName';
 
 const PAGE_TITLES: Record<string, string> = {
   "/app/list": "Shopping List",
@@ -25,6 +26,8 @@ function Header() {
                     <span className={styles.title}>{activeTitle}</span>
                     <p className={styles.subtitle}>{initialData.household.name}</p>
                 </div>
+
+                <UserName />
         </header>
     )
 }
