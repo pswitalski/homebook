@@ -2,6 +2,7 @@ import { Outlet } from "react-router";
 
 import Header from "../Header/Header";
 import UserName from "../UserName/UserName";
+import Nav from "../Nav/Nav";
 
 function Layout() {
 
@@ -9,7 +10,11 @@ function Layout() {
         <>
             <Header />
             <UserName />
-            <Outlet />
+            <Nav />
+
+            <main>
+                <Outlet />
+            </main>
         </>
     )
 }

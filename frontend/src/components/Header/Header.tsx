@@ -3,11 +3,12 @@ import { useLocation } from 'react-router';
 import styles from './Header.module.css';
 import LogoSvg from '../../../../static/icons/cash-coin.svg?react';
 import initialData from '../../api/initialData';
-import { PAGE_TITLES } from '../../utils/consts';
+import { NAV_ITEMS } from '../../utils/consts';
 
 function Header() {
     const location = useLocation();
-    const activeTitle = PAGE_TITLES[location.pathname] ?? "Homebook";
+    const activeTitle = NAV_ITEMS.find((item) => item.path === location.pathname)?.title ?? "Homebook";
+
 
     return(
         <header className={styles.header}>
